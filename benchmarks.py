@@ -1,6 +1,7 @@
 import lm_eval
 from lm_eval.models.huggingface import HFLM
 
+
 BENCHMARKS = [
     "arc_challenge",
     "arc_easy",
@@ -12,7 +13,8 @@ BENCHMARKS = [
     "winogrande",
 ]
 
-def run_benchmark(model, tokenizer, benchmark, batch_size=1):
+
+def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
     lm = HFLM(
         pretrained=model,
         tokenizer=tokenizer,
@@ -23,6 +25,7 @@ def run_benchmark(model, tokenizer, benchmark, batch_size=1):
         model=lm,
         tasks=[benchmark],
         num_fewshot=0,
+        limit=limit,
     )
 
     return results

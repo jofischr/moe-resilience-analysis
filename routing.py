@@ -1,4 +1,3 @@
-
 import torch
 
 
@@ -16,13 +15,43 @@ def mixtral_hook(module, inputs, output):
 
     router_logits, _, _ = output
 
-    masked_logits = router_logits.clone()
-    masked_logits[:, CURRENT_MASK] = -torch.inf
+    router_logits[:, CURRENT_MASK] = -torch.inf
 
-    router_probs = torch.softmax(
-        masked_logits.float(),
+    topk_logits, selected_experts = torch.topk(
+        router_logits,
+        module.top_k,
         dim=-1,
     )
+
+    router_weights = torch.softmax(
+        topk_logits.float(),
+        dim=-1,
+    )
+
+    return router_logits, router_weights, selected_experts
+
+
+def phi_hook(module, inputs, output):
+    if not CURRENT_MASK:
+        return output
+
+    output[:, CURRENT_MASK] = torch.finfo(output.dtype).min
+
+    return output
+
+
+def qwen_hook(module, inputs, output):
+    if not CURRENT_MASK:
+        return output
+
+    router_logits, _, _ = output
+
+    router_probs = torch.softmax(
+        router_logits.float(),
+        dim=-1,
+    )
+
+    router_probs[:, CURRENT_MASK] = 0.0
 
     router_weights, selected_experts = torch.topk(
         router_probs,
@@ -30,20 +59,9 @@ def mixtral_hook(module, inputs, output):
         dim=-1,
     )
 
-    router_weights = router_weights / router_weights.sum(
-        dim=-1,
-        keepdim=True,
-    )
+    router_weights = router_weights.to(router_logits.dtype)
 
-    return masked_logits, router_weights, selected_experts
-
-
-def phi_hook(module, inputs, output):
-    ...
-
-
-def deepseek_hook(module, inputs, output):
-    ...
+    return router_logits, router_weights, selected_experts
 
 
 def install_moe_hooks(model):
@@ -58,15 +76,15 @@ def install_moe_hooks(model):
                 )
 
         elif model_type == "phimoe":
-            if module.__class__.__name__ == "PhimoeTopKRouter":
+            if module.__class__.__name__ == "PhiMoESparseMoeBlock":
                 handles.append(
-                    module.register_forward_hook(phi_hook)
+                    module.gate.register_forward_hook(phi_hook)
                 )
 
-        elif model_type == "deepseek_v2":
-            if module.__class__.__name__ == "MoEGate":
+        elif model_type == "qwen2_moe":
+            if module.__class__.__name__ == "Qwen2MoeTopKRouter":
                 handles.append(
-                    module.register_forward_hook(deepseek_hook)
+                    module.register_forward_hook(qwen_hook)
                 )
 
     if not handles:

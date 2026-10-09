@@ -17,6 +17,7 @@ def create_mask(n_masked_experts: int, n_total_experts: int):
         )
     )
 
+
 # must be unique masks, otherwise running same benchmarks again
 def create_unique_masks(n_masked_experts, n_total_experts, n_masks=5):
     masks = set()

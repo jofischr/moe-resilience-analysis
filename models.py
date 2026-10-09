@@ -1,18 +1,21 @@
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
+
 MODEL_ID_MIXTRAL = "mistralai/Mixtral-8x7B-v0.1"
 MODEL_ID_PHI = "microsoft/Phi-3.5-MoE-instruct"
-MODEL_ID_DEEPSEEK = "deepseek-ai/DeepSeek-V2-Lite-Chat"
+MODEL_ID_QWEN = "Qwen/Qwen1.5-MoE-A2.7B-Chat"
+
 
 def get_n_experts(model):
     if hasattr(model.config, "num_local_experts"):
         return model.config.num_local_experts
 
-    if hasattr(model.config, "n_routed_experts"):
-        return model.config.n_routed_experts
+    if hasattr(model.config, "num_experts"):
+        return model.config.num_experts
 
     raise ValueError("invalid model")
+
 
 def load_model(model_id, trust_remote_code=False):
     
