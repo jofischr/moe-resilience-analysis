@@ -1,8 +1,9 @@
+import time
+import torch
 import lm_eval
 from lm_eval.models.huggingface import HFLM
 
 
-# multiple choice benchmarks use acc_norm instead of acc
 BENCHMARKS = {
     "arc_challenge": "acc_norm",
     "arc_easy": "acc_norm",
@@ -13,6 +14,9 @@ BENCHMARKS = {
     "rte": "acc",
     "winogrande": "acc",
 }
+
+
+PROMPT = ("What is a cat?")
 
 
 def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
@@ -42,3 +46,55 @@ def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
     )
 
     return float(benchmark_results[metric_key])
+
+
+def run_speed_benchmark(model,tokenizer,prompt=PROMPT,max_new_tokens=128,warmup=1,repetitions=3,):
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt",
+    ).to(next(model.parameters()).device)
+
+    pad_token_id = tokenizer.pad_token_id
+
+    if pad_token_id is None:
+        pad_token_id = tokenizer.eos_token_id
+
+    # warmup
+    with torch.inference_mode():
+        for _ in range(warmup):
+            model.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                min_new_tokens=max_new_tokens,
+                do_sample=False,
+                use_cache=True,
+                pad_token_id=pad_token_id,
+            )
+
+    speeds = []
+
+    with torch.inference_mode():
+        for _ in range(repetitions):
+            torch.cuda.synchronize()
+            start = time.perf_counter()
+
+            output = model.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                min_new_tokens=max_new_tokens,
+                do_sample=False,
+                use_cache=True,
+                pad_token_id=pad_token_id,
+            )
+
+            torch.cuda.synchronize()
+            elapsed = time.perf_counter() - start
+
+            n_generated = (
+                output.shape[1]
+                - inputs["input_ids"].shape[1]
+            )
+
+            speeds.append(n_generated / elapsed)
+
+    return sum(speeds) / len(speeds)
