@@ -1,7 +1,9 @@
 import time
 import torch
 import lm_eval
+import random
 from lm_eval.models.huggingface import HFLM
+from lm_eval.tasks import TaskManager
 
 
 BENCHMARKS = {
@@ -18,8 +20,27 @@ BENCHMARKS = {
 
 PROMPT = ("What is a cat?")
 
+def create_samples(seed=42):
+    manager = TaskManager()
+    selected = {}
 
-def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
+    for benchmark in BENCHMARKS:
+        sample_size = 10 if benchmark == "mmlu" else 100
+
+        tasks = manager.load([benchmark])["tasks"]
+
+        for name, task in tasks.items():
+            n = min(sample_size, len(task.eval_docs))
+            rng = random.Random(f"{seed}:{name}")
+
+            selected[name] = sorted(
+                rng.sample(range(len(task.eval_docs)), n)
+            )
+
+    return selected
+
+
+def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None, samples=None):
     lm = HFLM(
         pretrained=model,
         tokenizer=tokenizer,
@@ -31,6 +52,7 @@ def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
         tasks=[benchmark],
         num_fewshot=0,
         limit=limit,
+        samples=samples,
     )
 
     metric = BENCHMARKS[benchmark]
@@ -41,8 +63,7 @@ def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None):
         benchmark_results = results["results"][benchmark]
 
     metric_key = next(
-        key for key in benchmark_results
-        if key.split(",")[0] == metric
+        key for key in benchmark_results if key.split(",")[0] == metric
     )
 
     return float(benchmark_results[metric_key])
