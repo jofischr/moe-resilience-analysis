@@ -1,1 +1,599 @@
-{}
+{
+    "1": [
+        {
+            "mask": [
+                6
+            ],
+            "score": 0.7042982456140351,
+            "tokens_per_second": 19.220010275744823,
+            "benchmarks": {
+                "arc_challenge": 0.61,
+                "arc_easy": 0.82,
+                "boolq": 0.88,
+                "hellaswag": 0.76,
+                "mmlu": 0.6543859649122807,
+                "openbookqa": 0.43,
+                "rte": 0.7,
+                "winogrande": 0.78
+            }
+        },
+        {
+            "mask": [
+                2
+            ],
+            "score": 0.6903947368421053,
+            "tokens_per_second": 19.21950979036556,
+            "benchmarks": {
+                "arc_challenge": 0.57,
+                "arc_easy": 0.8,
+                "boolq": 0.85,
+                "hellaswag": 0.78,
+                "mmlu": 0.6631578947368421,
+                "openbookqa": 0.43,
+                "rte": 0.71,
+                "winogrande": 0.72
+            }
+        },
+        {
+            "mask": [
+                4
+            ],
+            "score": 0.7069298245614035,
+            "tokens_per_second": 19.175273059115238,
+            "benchmarks": {
+                "arc_challenge": 0.61,
+                "arc_easy": 0.85,
+                "boolq": 0.89,
+                "hellaswag": 0.73,
+                "mmlu": 0.6754385964912281,
+                "openbookqa": 0.41,
+                "rte": 0.73,
+                "winogrande": 0.76
+            }
+        },
+        {
+            "mask": [
+                1
+            ],
+            "score": 0.572280701754386,
+            "tokens_per_second": 19.303831576914337,
+            "benchmarks": {
+                "arc_challenge": 0.48,
+                "arc_easy": 0.67,
+                "boolq": 0.78,
+                "hellaswag": 0.61,
+                "mmlu": 0.5982456140350877,
+                "openbookqa": 0.26,
+                "rte": 0.63,
+                "winogrande": 0.55
+            }
+        },
+        {
+            "mask": [
+                7
+            ],
+            "score": 0.698640350877193,
+            "tokens_per_second": 19.274616132353795,
+            "benchmarks": {
+                "arc_challenge": 0.61,
+                "arc_easy": 0.82,
+                "boolq": 0.89,
+                "hellaswag": 0.74,
+                "mmlu": 0.6491228070175439,
+                "openbookqa": 0.42,
+                "rte": 0.73,
+                "winogrande": 0.73
+            }
+        }
+    ],
+    "2": [
+        {
+            "mask": [
+                0,
+                1
+            ],
+            "score": 0.5489254385964912,
+            "tokens_per_second": 19.244377193543624,
+            "benchmarks": {
+                "arc_challenge": 0.45,
+                "arc_easy": 0.63,
+                "boolq": 0.77,
+                "hellaswag": 0.6,
+                "mmlu": 0.5614035087719298,
+                "openbookqa": 0.26,
+                "rte": 0.61,
+                "winogrande": 0.51
+            }
+        },
+        {
+            "mask": [
+                0,
+                4
+            ],
+            "score": 0.6525657894736843,
+            "tokens_per_second": 19.275283183741617,
+            "benchmarks": {
+                "arc_challenge": 0.53,
+                "arc_easy": 0.7,
+                "boolq": 0.86,
+                "hellaswag": 0.72,
+                "mmlu": 0.6105263157894737,
+                "openbookqa": 0.39,
+                "rte": 0.67,
+                "winogrande": 0.74
+            }
+        },
+        {
+            "mask": [
+                2,
+                3
+            ],
+            "score": 0.37782894736842104,
+            "tokens_per_second": 19.11966748914134,
+            "benchmarks": {
+                "arc_challenge": 0.31,
+                "arc_easy": 0.27,
+                "boolq": 0.59,
+                "hellaswag": 0.27,
+                "mmlu": 0.25263157894736843,
+                "openbookqa": 0.24,
+                "rte": 0.57,
+                "winogrande": 0.52
+            }
+        },
+        {
+            "mask": [
+                5,
+                6
+            ],
+            "score": 0.6705701754385965,
+            "tokens_per_second": 19.2349236634672,
+            "benchmarks": {
+                "arc_challenge": 0.57,
+                "arc_easy": 0.77,
+                "boolq": 0.79,
+                "hellaswag": 0.73,
+                "mmlu": 0.624561403508772,
+                "openbookqa": 0.39,
+                "rte": 0.75,
+                "winogrande": 0.74
+            }
+        },
+        {
+            "mask": [
+                1,
+                6
+            ],
+            "score": 0.5476754385964913,
+            "tokens_per_second": 19.220613919492347,
+            "benchmarks": {
+                "arc_challenge": 0.43,
+                "arc_easy": 0.61,
+                "boolq": 0.77,
+                "hellaswag": 0.57,
+                "mmlu": 0.5614035087719298,
+                "openbookqa": 0.28,
+                "rte": 0.67,
+                "winogrande": 0.49
+            }
+        }
+    ],
+    "3": [
+        {
+            "mask": [
+                0,
+                3,
+                7
+            ],
+            "score": 0.3349122807017544,
+            "tokens_per_second": 19.260113425228493,
+            "benchmarks": {
+                "arc_challenge": 0.3,
+                "arc_easy": 0.25,
+                "boolq": 0.4,
+                "hellaswag": 0.24,
+                "mmlu": 0.21929824561403508,
+                "openbookqa": 0.25,
+                "rte": 0.57,
+                "winogrande": 0.45
+            }
+        },
+        {
+            "mask": [
+                4,
+                5,
+                7
+            ],
+            "score": 0.6368859649122807,
+            "tokens_per_second": 19.189873159794235,
+            "benchmarks": {
+                "arc_challenge": 0.51,
+                "arc_easy": 0.75,
+                "boolq": 0.81,
+                "hellaswag": 0.72,
+                "mmlu": 0.5350877192982456,
+                "openbookqa": 0.4,
+                "rte": 0.68,
+                "winogrande": 0.69
+            }
+        },
+        {
+            "mask": [
+                1,
+                5,
+                7
+            ],
+            "score": 0.5007675438596492,
+            "tokens_per_second": 19.211279554867378,
+            "benchmarks": {
+                "arc_challenge": 0.41,
+                "arc_easy": 0.64,
+                "boolq": 0.67,
+                "hellaswag": 0.5,
+                "mmlu": 0.45614035087719296,
+                "openbookqa": 0.23,
+                "rte": 0.56,
+                "winogrande": 0.54
+            }
+        },
+        {
+            "mask": [
+                0,
+                1,
+                3
+            ],
+            "score": 0.4318859649122807,
+            "tokens_per_second": 19.301377362761432,
+            "benchmarks": {
+                "arc_challenge": 0.34,
+                "arc_easy": 0.47,
+                "boolq": 0.68,
+                "hellaswag": 0.46,
+                "mmlu": 0.23508771929824562,
+                "openbookqa": 0.2,
+                "rte": 0.57,
+                "winogrande": 0.5
+            }
+        },
+        {
+            "mask": [
+                2,
+                4,
+                6
+            ],
+            "score": 0.6560964912280701,
+            "tokens_per_second": 19.213650703709416,
+            "benchmarks": {
+                "arc_challenge": 0.51,
+                "arc_easy": 0.72,
+                "boolq": 0.87,
+                "hellaswag": 0.7,
+                "mmlu": 0.6087719298245614,
+                "openbookqa": 0.4,
+                "rte": 0.69,
+                "winogrande": 0.75
+            }
+        }
+    ],
+    "4": [
+        {
+            "mask": [
+                0,
+                4,
+                6,
+                7
+            ],
+            "score": 0.6146052631578948,
+            "tokens_per_second": 19.279851157204618,
+            "benchmarks": {
+                "arc_challenge": 0.45,
+                "arc_easy": 0.7,
+                "boolq": 0.86,
+                "hellaswag": 0.65,
+                "mmlu": 0.5368421052631579,
+                "openbookqa": 0.37,
+                "rte": 0.63,
+                "winogrande": 0.72
+            }
+        },
+        {
+            "mask": [
+                0,
+                1,
+                4,
+                7
+            ],
+            "score": 0.4806578947368421,
+            "tokens_per_second": 19.310484088386485,
+            "benchmarks": {
+                "arc_challenge": 0.41,
+                "arc_easy": 0.54,
+                "boolq": 0.76,
+                "hellaswag": 0.45,
+                "mmlu": 0.4052631578947368,
+                "openbookqa": 0.23,
+                "rte": 0.59,
+                "winogrande": 0.46
+            }
+        },
+        {
+            "mask": [
+                2,
+                3,
+                4,
+                6
+            ],
+            "score": 0.41107456140350873,
+            "tokens_per_second": 19.264939113429126,
+            "benchmarks": {
+                "arc_challenge": 0.28,
+                "arc_easy": 0.4,
+                "boolq": 0.7,
+                "hellaswag": 0.41,
+                "mmlu": 0.23859649122807017,
+                "openbookqa": 0.22,
+                "rte": 0.57,
+                "winogrande": 0.47
+            }
+        },
+        {
+            "mask": [
+                0,
+                2,
+                4,
+                7
+            ],
+            "score": 0.5916885964912281,
+            "tokens_per_second": 19.225225235148276,
+            "benchmarks": {
+                "arc_challenge": 0.43,
+                "arc_easy": 0.65,
+                "boolq": 0.83,
+                "hellaswag": 0.66,
+                "mmlu": 0.5035087719298246,
+                "openbookqa": 0.34,
+                "rte": 0.62,
+                "winogrande": 0.7
+            }
+        },
+        {
+            "mask": [
+                0,
+                3,
+                6,
+                7
+            ],
+            "score": 0.3420394736842105,
+            "tokens_per_second": 19.22916510699063,
+            "benchmarks": {
+                "arc_challenge": 0.27,
+                "arc_easy": 0.26,
+                "boolq": 0.47,
+                "hellaswag": 0.27,
+                "mmlu": 0.22631578947368422,
+                "openbookqa": 0.23,
+                "rte": 0.57,
+                "winogrande": 0.44
+            }
+        }
+    ],
+    "5": [
+        {
+            "mask": [
+                0,
+                1,
+                3,
+                4,
+                6
+            ],
+            "score": 0.37857456140350876,
+            "tokens_per_second": 19.341224176228803,
+            "benchmarks": {
+                "arc_challenge": 0.22,
+                "arc_easy": 0.29,
+                "boolq": 0.61,
+                "hellaswag": 0.35,
+                "mmlu": 0.23859649122807017,
+                "openbookqa": 0.23,
+                "rte": 0.59,
+                "winogrande": 0.5
+            }
+        },
+        {
+            "mask": [
+                2,
+                3,
+                4,
+                5,
+                7
+            ],
+            "score": 0.4037938596491228,
+            "tokens_per_second": 19.31029848163546,
+            "benchmarks": {
+                "arc_challenge": 0.3,
+                "arc_easy": 0.38,
+                "boolq": 0.66,
+                "hellaswag": 0.35,
+                "mmlu": 0.24035087719298245,
+                "openbookqa": 0.25,
+                "rte": 0.57,
+                "winogrande": 0.48
+            }
+        },
+        {
+            "mask": [
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "score": 0.39835526315789477,
+            "tokens_per_second": 19.35869930031213,
+            "benchmarks": {
+                "arc_challenge": 0.3,
+                "arc_easy": 0.38,
+                "boolq": 0.63,
+                "hellaswag": 0.38,
+                "mmlu": 0.23684210526315788,
+                "openbookqa": 0.24,
+                "rte": 0.56,
+                "winogrande": 0.46
+            }
+        },
+        {
+            "mask": [
+                0,
+                2,
+                3,
+                5,
+                7
+            ],
+            "score": 0.334890350877193,
+            "tokens_per_second": 19.264626872650904,
+            "benchmarks": {
+                "arc_challenge": 0.28,
+                "arc_easy": 0.26,
+                "boolq": 0.38,
+                "hellaswag": 0.26,
+                "mmlu": 0.24912280701754386,
+                "openbookqa": 0.21,
+                "rte": 0.57,
+                "winogrande": 0.47
+            }
+        },
+        {
+            "mask": [
+                0,
+                1,
+                2,
+                3,
+                7
+            ],
+            "score": 0.41585526315789473,
+            "tokens_per_second": 19.274855720739122,
+            "benchmarks": {
+                "arc_challenge": 0.28,
+                "arc_easy": 0.36,
+                "boolq": 0.69,
+                "hellaswag": 0.35,
+                "mmlu": 0.23684210526315788,
+                "openbookqa": 0.27,
+                "rte": 0.57,
+                "winogrande": 0.57
+            }
+        }
+    ],
+    "6": [
+        {
+            "mask": [
+                0,
+                2,
+                3,
+                4,
+                6,
+                7
+            ],
+            "score": 0.3960745614035088,
+            "tokens_per_second": 19.37266305975729,
+            "benchmarks": {
+                "arc_challenge": 0.23,
+                "arc_easy": 0.34,
+                "boolq": 0.67,
+                "hellaswag": 0.34,
+                "mmlu": 0.23859649122807017,
+                "openbookqa": 0.26,
+                "rte": 0.57,
+                "winogrande": 0.52
+            }
+        },
+        {
+            "mask": [
+                0,
+                1,
+                2,
+                3,
+                6,
+                7
+            ],
+            "score": 0.3595394736842105,
+            "tokens_per_second": 19.368542752867082,
+            "benchmarks": {
+                "arc_challenge": 0.23,
+                "arc_easy": 0.31,
+                "boolq": 0.55,
+                "hellaswag": 0.28,
+                "mmlu": 0.22631578947368422,
+                "openbookqa": 0.19,
+                "rte": 0.58,
+                "winogrande": 0.51
+            }
+        },
+        {
+            "mask": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "score": 0.3728289473684211,
+            "tokens_per_second": 19.380506025849325,
+            "benchmarks": {
+                "arc_challenge": 0.3,
+                "arc_easy": 0.25,
+                "boolq": 0.63,
+                "hellaswag": 0.28,
+                "mmlu": 0.25263157894736843,
+                "openbookqa": 0.27,
+                "rte": 0.56,
+                "winogrande": 0.44
+            }
+        },
+        {
+            "mask": [
+                0,
+                1,
+                3,
+                4,
+                5,
+                7
+            ],
+            "score": 0.37107456140350875,
+            "tokens_per_second": 19.337880389627173,
+            "benchmarks": {
+                "arc_challenge": 0.29,
+                "arc_easy": 0.25,
+                "boolq": 0.63,
+                "hellaswag": 0.27,
+                "mmlu": 0.23859649122807017,
+                "openbookqa": 0.28,
+                "rte": 0.57,
+                "winogrande": 0.44
+            }
+        },
+        {
+            "mask": [
+                0,
+                3,
+                4,
+                5,
+                6,
+                7
+            ],
+            "score": 0.3742324561403509,
+            "tokens_per_second": 19.349244239530588,
+            "benchmarks": {
+                "arc_challenge": 0.21,
+                "arc_easy": 0.36,
+                "boolq": 0.61,
+                "hellaswag": 0.32,
+                "mmlu": 0.24385964912280703,
+                "openbookqa": 0.26,
+                "rte": 0.57,
+                "winogrande": 0.42
+            }
+        }
+    ]
+}

@@ -1,1 +1,14 @@
-{}
+{
+    "score": 0.6201535087719299,
+    "tokens_per_second": 16.948290687484203,
+    "benchmarks": {
+        "arc_challenge": 0.44,
+        "arc_easy": 0.66,
+        "boolq": 0.84,
+        "hellaswag": 0.68,
+        "mmlu": 0.5912280701754385,
+        "openbookqa": 0.42,
+        "rte": 0.73,
+        "winogrande": 0.6
+    }
+}

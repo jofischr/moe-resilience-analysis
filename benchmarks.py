@@ -53,6 +53,7 @@ def run_benchmark(model, tokenizer, benchmark, batch_size=1, limit=None, samples
         num_fewshot=0,
         limit=limit,
         samples=samples,
+        random_seed=None,
     )
 
     metric = BENCHMARKS[benchmark]

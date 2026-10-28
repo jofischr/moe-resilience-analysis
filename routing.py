@@ -18,9 +18,10 @@ def moe_hook(module, inputs, output):
 
 
 def install_moe_hooks(model):
+    
     block_names = {
         "mixtral": "MixtralSparseMoeBlock",
-        "phimoe": "PhiMoESparseMoeBlock",
+        "phimoe": "PhimoeSparseMoeBlock",
         "qwen2_moe": "Qwen2MoeSparseMoeBlock",
     }
 

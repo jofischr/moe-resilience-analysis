@@ -38,3 +38,4 @@ def load_model(model_id, trust_remote_code=False):
     model.eval()
 
     return model, tokenizer
+
