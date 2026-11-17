@@ -1,4 +1,4 @@
-This repository contains the experiment code for my bachelor's thesis “Resilience Analysis of Mixture-of-Expert Models” by John Philipp Fischer, Technische Universität Berlin.
+This repository contains the experiment code for my bachelor's thesis “Resilience Analysis of Mixture-of-Expert Models” by John Fischer, Technische Universität Berlin.
 
 This project investigates how expert unavailability affects the performance of mixture-of-experts language models. It includes code for masking experts and evaluating benchmark performance.
 
@@ -14,7 +14,7 @@ The experiments are run through `experiments.ipynb`, and the results are stored 
 
 ## Author and AI assistance
 
-Developed by John Philipp Fischer. ChatGPT was used during development to assist with debugging, code generation, and code improvements. A record of individual interactions was not maintained. The author is responsible for the final code and the results reported in the thesis.
+Developed by John Fischer. ChatGPT was used during development to assist with debugging, code generation, and code improvements. A record of individual interactions was not maintained. The author is responsible for the final code and the results reported in the thesis.
 
-John Philipp Fischer, 2026  
+John Fischer, 2026  
 https://github.com/jofischr/moe-resilience-analysis
